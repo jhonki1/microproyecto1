@@ -1,0 +1,15 @@
+services:
+  sistema:
+    image: ros2-agent
+    container_name: ros2_sistema
+    stdin_open: true
+    tty: true
+    env_file: .env
+    environment:
+      - DISPLAY=$DISPLAY
+      - ROS_DOMAIN_ID=0
+      - TURTLEBOT3_MODEL=burger
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    network_mode: host
+    command: bash /workspace/src/scripts/start_gazebo.sh
